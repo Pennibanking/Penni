@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Penni</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a href="index.html" class="brand" title="Back to Dashboard">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 60 60" role="img">
+              <!-- Modern piggy bank icon -->
+              <!-- Piggy body -->
+              <ellipse cx="30" cy="24" rx="14" ry="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Piggy head -->
+              <circle cx="46" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Snout -->
+              <circle cx="51" cy="24" r="2.5" fill="currentColor" />
+              <!-- Ear -->
+              <path d="M 40 12 Q 42 8 44 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Legs -->
+              <line x1="24" y1="36" x2="24" y2="44" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <line x1="36" y1="36" x2="36" y2="44" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <!-- Coin slots on back -->
+              <rect x="20" y="18" width="3" height="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" rx="1" />
+              <rect x="28" y="16" width="3" height="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" rx="1" />
+              <!-- Tail -->
+              <path d="M 16 28 Q 10 30 12 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <p>Penni</p>
+            <strong>Budget</strong>
+          </div>
+        </a>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-section="dashboard" data-title="Dashboard">
+            <span class="nav-icon" aria-hidden="true">D</span>
+            Dashboard
+          </button>
+          <button class="nav-item" data-section="budget" data-title="Budget">
+            <span class="nav-icon" aria-hidden="true">B</span>
+            Budget
+          </button>
+          <button class="nav-item" data-section="goals" data-title="Goals">
+            <span class="nav-icon" aria-hidden="true">G</span>
+            Goals
+          </button>
+          <button class="nav-item" data-section="timeline" data-title="Timeline">
+            <span class="nav-icon" aria-hidden="true">T</span>
+            Timeline
+          </button>
+        </nav>
+
+        <div class="profile-card">
+          <span>Penni plan</span>
+          <strong id="profileBalance">$0</strong>
+          <small>Left after monthly expenses</small>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <p class="eyebrow">Penni money planner</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <button class="primary-action" data-section-link="budget">Update Budget</button>
+        </header>
+
+        <section class="section-panel active" id="dashboard">
+          <div class="hero-band">
+            <div>
+              <p class="eyebrow">This month</p>
+              <h2 id="heroMessage">Build a budget that fits student life.</h2>
+              <p id="heroDetail">
+                Add income and expenses to see what is left, what needs attention, and which goals are still on track.
+              </p>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <svg viewBox="0 0 280 180">
+                <rect x="18" y="26" width="244" height="128" rx="14" />
+                <path d="M42 126c22-35 48-38 72-12 23 25 45 23 70-8 16-20 32-30 54-30" />
+                <circle cx="64" cy="112" r="10" />
+                <circle cx="140" cy="101" r="10" />
+                <circle cx="214" cy="78" r="10" />
+                <path d="M52 58h76M52 76h48" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Monthly income</span>
+              <strong id="incomeMetric">$0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Monthly expenses</span>
+              <strong id="expenseMetric">$0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Potential savings</span>
+              <strong id="savingsMetric">$0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Weekly buffer</span>
+              <strong id="weeklyMetric">$0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Goal progress</span>
+              <strong id="goalMetric">0%</strong>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel wide-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Spending mix</p>
+                  <h3>Where money goes</h3>
+                </div>
+              </div>
+              <div class="bar-list" id="categoryBars"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Smart advice</p>
+                  <h3>What to save on</h3>
+                </div>
+              </div>
+              <ul class="insight-list" id="insightList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-panel" id="budget">
+          <div class="section-intro compact-intro">
+            <div>
+              <p class="eyebrow">Monthly history</p>
+              <h2>Plan one month at a time</h2>
+            </div>
+            <div class="month-actions">
+              <label>
+                Active month
+                <input type="month" id="activeMonth" />
+              </label>
+              <button class="secondary-action" id="saveMonthButton">Save Month</button>
+            </div>
+          </div>
+          <div class="form-layout">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Money in</p>
+                  <h3>Monthly income</h3>
+                </div>
+              </div>
+              <label>
+                Job income
+                <input type="number" min="0" id="jobIncome" />
+              </label>
+              <label>
+                Family support
+                <input type="number" min="0" id="familySupport" />
+              </label>
+              <label>
+                Grants or aid
+                <input type="number" min="0" id="aidIncome" />
+              </label>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Money out</p>
+                  <h3>Monthly expenses</h3>
+                </div>
+              </div>
+              <label>
+                Rent or housing
+                <input type="number" min="0" id="housingExpense" />
+              </label>
+              <label>
+                Food
+                <input type="number" min="0" id="foodExpense" />
+              </label>
+              <label>
+                Transportation
+                <input type="number" min="0" id="transportExpense" />
+              </label>
+              <label>
+                Books and school supplies
+                <input type="number" min="0" id="schoolExpense" />
+              </label>
+              <label>
+                Subscriptions and fun
+                <input type="number" min="0" id="funExpense" />
+              </label>
+              <div class="custom-category-list" id="customCategoryList"></div>
+            </article>
+          </div>
+
+          <article class="panel add-category-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Personalize</p>
+                <h3>Add custom expense</h3>
+              </div>
+            </div>
+            <div class="add-category-form">
+              <label>
+                Category name
+                <input type="text" id="newCategoryName" placeholder="Phone, parking, tutoring..." />
+              </label>
+              <label>
+                Monthly amount
+                <input type="number" min="0" id="newCategoryAmount" placeholder="0" />
+              </label>
+              <button class="secondary-action" id="addCategoryButton">Add Category</button>
+            </div>
+          </article>
+
+          <article class="panel backup-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Free forever saving</p>
+                <h3>Backup your budget</h3>
+              </div>
+            </div>
+            <p class="support-copy">
+              Penni saves on this device automatically. Export a backup file if you want to move your budget to another browser or computer.
+            </p>
+            <div class="backup-actions">
+              <button class="secondary-action" id="exportDataButton">Export Backup</button>
+              <button class="secondary-action" id="importDataButton">Import Backup</button>
+              <button class="secondary-action danger-action" id="resetDataButton">Reset Data</button>
+              <input type="file" id="importDataFile" accept="application/json" hidden />
+            </div>
+            <p class="backup-status" id="backupStatus">Your changes are saved locally in this browser.</p>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Flexible expenses</p>
+                <h3>Expense flexibility</h3>
+              </div>
+            </div>
+            <ul class="check-list" id="flexibleCategoryList"></ul>
+          </article>
+        </section>
+
+        <section class="section-panel" id="goals">
+          <div class="content-grid">
+            <article class="panel wide-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Savings</p>
+                  <h3>Goal tracker</h3>
+                </div>
+              </div>
+              <div class="goal-row">
+                <label>
+                  Goal name
+                  <input type="text" id="goalName" />
+                </label>
+                <label>
+                  Target amount
+                  <input type="number" min="0" id="goalTarget" />
+                </label>
+                <label>
+                  Saved so far
+                  <input type="number" min="0" id="goalSaved" />
+                </label>
+              </div>
+              <div class="progress-shell">
+                <div class="progress-fill" id="goalProgress"></div>
+              </div>
+              <p class="support-copy" id="goalCopy"></p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Next move</p>
+                  <h3>Savings plan</h3>
+                </div>
+              </div>
+              <div class="callout" id="goalAdvice"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-panel" id="timeline">
+          <div class="content-grid">
+            <article class="panel wide-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Over time</p>
+                  <h3>Saved month history</h3>
+                </div>
+              </div>
+              <canvas id="timelineChart" width="720" height="280" aria-label="Savings projection chart"></canvas>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">History</p>
+                  <h3>Saved months</h3>
+                </div>
+              </div>
+              <div class="history-list" id="historyList"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
